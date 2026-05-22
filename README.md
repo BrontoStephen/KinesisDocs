@@ -14,7 +14,7 @@ In the Firehose console, choose **Create Firehose stream**.
 - **Destination:** `HTTP Endpoint`
 - **Firehose stream name:** anything memorable — e.g. `cloudtrail-to-bronto`
 
-![Create Firehose stream — Direct PUT → HTTP Endpoint](firehose-create.png)
+![Create Firehose stream — Direct PUT → HTTP Endpoint](https://raw.githubusercontent.com/BrontoStephen/KinesisDocs/main/firehose-create.png)
 
 ---
 
@@ -27,7 +27,7 @@ Under **Destination settings**:
 - **Access key:** your Bronto API key with the ingestion role
 - **Content encoding:** `GZIP`
 
-![Destination settings: URL, access key, GZIP](destination-settings.png)
+![Destination settings: URL, access key, GZIP](https://raw.githubusercontent.com/BrontoStephen/KinesisDocs/main/destination-settings.png)
 
 ---
 
@@ -42,7 +42,7 @@ Scroll to the **Parameters** section and add **four** key/value pairs. Firehose 
 | `x-bronto-dataset` | `management-events` | Names the dataset within the collection (created on first use). |
 | `x-bronto-tags` | `source=cloudtrail,environment=production` | Optional structured tags attached to the dataset. |
 
-![Parameters: log_format + x-bronto-collection + x-bronto-dataset + x-bronto-tags](parameters.png)
+![Parameters: log_format + x-bronto-collection + x-bronto-dataset + x-bronto-tags](https://raw.githubusercontent.com/BrontoStephen/KinesisDocs/main/parameters.png)
 
 > **Why `log_format=cloudwatch` matters.** Without it, each Bronto record carries one base64-encoded gzip blob in `records.N.data` and you have to decode it yourself. With it, Bronto unwraps the CloudWatch Logs envelope server-side, parses the inner JSON, and emits one Bronto record per log event — with `eventName`, `eventSource`, `userIdentity.arn`, etc. as top-level searchable fields, plus envelope metadata under `$logGroup`, `$logStream`, `$messageType`, `$owner`.
 
